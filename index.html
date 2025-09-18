@@ -1,0 +1,74 @@
+<script type="importmap">
+  {
+    "imports": {
+      "@google/genai": "https://esm.sh/@google/genai@^0.7.0",
+      "jspdf": "https://esm.sh/jspdf@^2.5.1",
+      "html2canvas": "https://esm.sh/html2canvas@^1.4.1"
+    }
+  }
+  </script>
+  <!-- Add Google Fonts Link -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+  <div class="container">
+    <div class="tabs">
+      <button id="flashcardTab" class="tab-button active" aria-controls="flashcardContent" aria-selected="true">Flashcard Generator</button>
+      <button id="mindmapTab" class="tab-button" aria-controls="mindmapContent" aria-selected="false">Flashcard Generator: Mindmap Edition</button>
+    </div>
+
+    <!-- Flashcard Generator Content -->
+    <div id="flashcardContent" class="tab-content active" role="tabpanel" aria-labelledby="flashcardTab">
+      <h1>Flashcard Generator</h1>
+      <p>
+        Enter a topic or a list of terms and definitions to generate flashcards using the Gemini API.
+      </p>
+      <textarea
+        id="topicInput"
+        placeholder="Enter topic (e.g., Ancient Rome) or 'Term: Definition' pairs (one per line)"
+      ></textarea>
+      <button id="generateButton">Generate Flashcards</button>
+      <div id="flashcardsContainer" class="flashcards-container">
+        <!-- Flashcards will be generated here -->
+      </div>
+    </div>
+
+    <!-- Mindmap Illustrator Content -->
+    <div id="mindmapContent" class="tab-content" role="tabpanel" aria-labelledby="mindmapTab" hidden>
+        <div id="uploadScreen">
+            <h1>Flashcard Generator: Mindmap Edition</h1>
+            <p>Upload a PNG of your mindmap to transform it into illustrated flashcards.</p>
+            <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Drag and drop a PNG file here, or click to select a file">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="upload-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                <p><b>Drag & drop a PNG file here</b>, or click to select.</p>
+                <input type="file" id="fileInput" accept="image/png" hidden>
+            </div>
+            <div id="previewScreen" class="preview-screen" style="display: none;">
+                <img id="imagePreview" src="" alt="Mindmap Preview" />
+                <p id="fileName"></p>
+                <div class="button-group">
+                    <button id="generateChartButton">Create My Flashcards!</button>
+                    <button id="startOverButton" class="secondary-button">Choose a different image</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="loadingScreen" style="display: none;">
+            <div class="spinner"></div>
+            <p id="loadingMessage">Generating your flashcards...</p>
+        </div>
+
+        <div id="resultsScreen" style="display: none;">
+            <div id="mindmapFlashcardsContainer" class="flashcards-container" aria-live="polite">
+                <!-- Generated flashcards will be here -->
+            </div>
+            <div class="action-buttons">
+                <button id="startOverResultsButton" class="secondary-button">Start Over</button>
+            </div>
+        </div>
+    </div>
+
+     <!-- Common Error Message Area -->
+    <div id="errorMessage" class="error-message"></div>
+  </div>
